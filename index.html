@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kunnskapstest: Jobb som pleieassistent</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F6;--card:#fff;--ink:#12232E;--mute:#5A6B77;--line:#D5E0E7;--accent:#1B6F86;--accent-ink:#fff;--ok:#1E8A62;--okbg:#E2F4EC;--bad:#C23B57;--badbg:#FBE6EB;--hint:#E9A93B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A22;--card:#16262F;--ink:#E8F0F4;--mute:#9DB0BB;--line:#26404D;--accent:#4FB3CC;--accent-ink:#06222B;--ok:#4FD1A0;--okbg:#12362B;--bad:#F27A94;--badbg:#3B1A24}}
+:root[data-theme="dark"]{--bg:#0E1A22;--card:#16262F;--ink:#E8F0F4;--mute:#9DB0BB;--line:#26404D;--accent:#4FB3CC;--accent-ink:#06222B;--ok:#4FD1A0;--okbg:#12362B;--bad:#F27A94;--badbg:#3B1A24}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--mute);font-weight:500;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-bottom:28px}
+.bar i{height:6px;border-radius:3px;background:var(--line)}
+.bar i.done{background:var(--accent)}.bar i.cur{background:var(--hint)}.bar i.bad{background:var(--bad)}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(1.35rem,4.5vw,1.8rem);line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 20px}
+p{margin:0 0 16px;color:var(--mute)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;font:inherit;font-size:1.05rem;font-weight:500;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt b{flex:none;width:32px;height:32px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:.9rem;color:var(--mute)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.55}
+.fb{margin-top:18px;border-radius:16px;padding:16px 18px;background:var(--card);border-left:6px solid var(--ok)}
+.fb.bad{border-left-color:var(--bad)}
+.fb strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.fb span{color:var(--mute)}
+.row{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:1.05rem;border:0;border-radius:14px;padding:14px 26px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.link{font:inherit;font-weight:500;background:none;border:0;color:var(--accent);cursor:pointer;padding:8px 4px;text-decoration:underline}
+.hintbox{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--card);border:2px dashed var(--hint);color:var(--mute)}
+.score{font-size:clamp(4rem,18vw,6.5rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin:12px 0 6px}
+.score small{font-size:.35em;color:var(--mute);font-weight:500;letter-spacing:0}
+.rev{margin-top:26px;display:grid;gap:10px}
+.rev div{background:var(--card);border-radius:14px;padding:14px 16px;border-left:6px solid var(--bad)}
+.rev em{display:block;font-style:normal;color:var(--ok);font-weight:700;margin:4px 0 2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+<h1>Kunnskapstest: Jobb som pleieassistent</h1>
+<p>20 enkle spørsmål om fravær, egenmelding, søknad, egenskaper og arbeidstid i Norge.</p>
+<p>Reglene her er hovedregler. Spør alltid sjefen din hva som gjelder hos dere.</p>
+<div class="row"><button class="btn" id="go">Start testen</button></div>
+</section>
+<section id="quiz" hidden>
+<div class="top"><span id="cnt"></span><span id="sc"></span></div>
+<div class="bar" id="bar"></div>
+<h2 id="q"></h2>
+<div class="opts" id="opts"></div>
+<div id="hint" class="hintbox" hidden></div>
+<div id="fb" class="fb" hidden></div>
+<div class="row"><button class="link" id="hbtn">Vis hint</button><button class="btn" id="next" hidden>Neste spørsmål</button></div>
+</section>
+<section id="end" hidden>
+<p>Ferdig! Du fikk</p>
+<div class="score"><span id="fs"></span><small> av 20</small></div>
+<p id="msg"></p>
+<div class="row"><button class="btn" id="again">Ta testen på nytt</button></div>
+<div class="rev" id="rev"></div>
+</section>
+</main>
+<script>
+var Q=[
+["Du er syk og kan ikke komme på jobb. Hva gjør du først?",["Jeg sier ikke noe","Jeg ringer sjefen min første dag","Jeg sender melding neste uke","Jeg venter på et brev fra lege"],1,"Du må si fra første fraværsdag, før arbeidsdagen er slutt.","Arbeidsgiver må vite det så fort som mulig."],
+["Hva er egenmelding?",["Du sier selv til sjefen at du er syk, uten lege","Du får et papir fra legen","Du tar fri for å reise","Du får ferie"],0,"Du melder selv fra om sykdom. Du trenger ikke papir fra lege.","«Egen» betyr «selv»."],
+["Hvor mange dager på rad kan du normalt bruke egenmelding for egen sykdom?",["1 dag","3 dager","10 dager","30 dager"],1,"Hovedregelen er opptil 3 dager på rad. Noen arbeidsplasser har avtalt flere dager.","Det er et lite tall."],
+["Hvor mange ganger kan du normalt bruke egenmelding i løpet av 12 måneder?",["2 ganger","4 ganger","12 ganger","Så mange du vil"],1,"Opptil 4 ganger på 12 måneder. Etter det kan arbeidsgiver kreve sykmelding fra lege.","Fire ganger i året."],
+["Når kan du bruke egenmelding?",["Når jeg er sliten etter en fest","Når jeg skal på reise","Når jeg selv er syk","Når jeg ikke har lyst til å jobbe"],2,"Egenmelding er bare for egen sykdom eller skade.","Det handler om helsen din."],
+["Barnet ditt er sykt. Du har 1 eller 2 barn. Hvor mange omsorgsdager har du vanligvis hvert år?",["3 dager","5 dager","10 dager","20 dager"],2,"Hovedregelen er 10 omsorgsdager per år for hver forelder.","Flere dager enn egenmelding for deg selv."],
+["Du har brukt egenmelding fordi du selv var syk. Kan du fortsatt ta omsorgsdager for sykt barn?",["Ja, det er to ulike regler","Nei, aldri","Bare i januar","Bare hvis sjefen er syk"],0,"Egenmelding for egen sykdom påvirker ikke omsorgsdagene for sykt barn.","Egen sykdom og barns sykdom er adskilt."],
+["Du søker jobb som pleieassistent. Hva skriver du i søknaden og CV-en om arbeidserfaring?",["Hvor jeg har jobbet før og hva jeg gjorde","Hva jeg spiste til middag","Ingenting","Hva andre tjener"],0,"Skriv hvor du har jobbet, hva du gjorde og hvor lenge. Skriv også utdanning, kurs og språk.","Arbeidsgiver vil vite hva du kan."],
+["Hvilken egenskap er viktig for en pleieassistent?",["Å være uhøflig","Å være snill og tålmodig","Å komme for sent","Å ikke snakke med pasientene"],1,"Du hjelper mennesker som trenger støtte. Snill og tålmodig er viktig.","Du jobber med mennesker som trenger hjelp."],
+["Hva er vanlig i en ny jobb i Norge?",["Du får en skriftlig arbeidsavtale","Du får ingen avtale","Du jobber 24 timer hver dag","Du får aldri fri"],0,"Du skal få en skriftlig arbeidsavtale. Den sier blant annet lønn og arbeidstid.","Papiret er viktig for både deg og arbeidsgiver."],
+["Du har 3 barn eller flere. Hvor mange omsorgsdager har du vanligvis hvert år?",["10 dager","15 dager","5 dager","60 dager"],1,"Med 3 barn eller flere har du vanligvis 15 omsorgsdager per år.","Det er flere enn 10."],
+["Barnet ditt er sykt. Hva gjør du på jobben?",["Jeg sier fra til sjefen at jeg må være hjemme med barnet","Jeg kommer ikke og sier ingenting","Jeg bruker egenmelding for egen sykdom","Jeg tar ferie uten å spørre"],0,"Du må si fra. Fravær med sykt barn er omsorgsdager, ikke egen sykdom.","Ikke gjem fraværet. Si fra."],
+["Du er syk i mange dager. Egenmeldingen er ferdig. Hva trenger du nå?",["En ny egenmelding","Sykmelding fra lege","Ingenting","En ny jobb"],1,"Når egenmeldingen er ferdig og du fortsatt er syk, må du til lege og få sykmelding.","Kontakt lege."],
+["Du er syk bare noen timer om dagen. Kan du bruke egenmelding for disse timene?",["Ja, for én time","Nei, egenmelding gjelder bare hele dager","Ja, men bare om kvelden","Ja, alltid"],1,"Egenmelding kan bare brukes for hele fraværsdager.","Tenk på hele dagen."],
+["Hva betyr «kvalifikasjoner»?",["Det du kan: utdanning, kurs og erfaring","Hvor mye du tjener","Hvor du bor","Hva du liker å spise"],0,"Kvalifikasjoner er utdanning, kurs, erfaring og språk. De viser at du passer til jobben.","Det handler om hva du kan."],
+["Hva er en referanse i en jobbsøknad?",["En person som kan fortelle om deg og arbeidet ditt","Et bilde av huset ditt","En ferie","En lønn"],0,"For eksempel en tidligere sjef. Arbeidsgiveren kan ringe og spørre om deg.","Tenk på en tidligere sjef."],
+["Du er pleieassistent. Du vet noe privat om en pasient. Hva gjør du?",["Jeg forteller det til venner","Jeg legger det på sosiale medier","Jeg sier det ikke til andre. Jeg har taushetsplikt","Jeg forteller det til alle på bussen"],2,"Pleieassistenter har taushetsplikt. Du må ikke fortelle private ting om pasienter.","Privat betyr hemmelig."],
+["Hvilken egenskap er også viktig for en pleieassistent?",["Å samarbeide godt med kollegaer","Å jobbe helt alene og aldri spørre","Å være sint","Å ikke lytte"],0,"I pleie jobber du sammen med andre. Samarbeid, lytting og pålitelighet er viktig.","Du er ikke alene på jobb."],
+["Hva er prøvetid?",["En periode i begynnelsen av jobben der dere ser om det passer","En lang ferie","En pause på 5 minutter","En ekstra lønn"],0,"Prøvetid kan vare opptil 6 måneder. Det skal stå i arbeidsavtalen.","Prøve betyr å se om det passer."],
+["Hva er vanlig maksimal arbeidstid per uke etter loven?",["20 timer","40 timer","60 timer","80 timer"],1,"Vanlig maksimum er 9 timer per dag og 40 timer per uke. Mange har omtrent 37,5 timer. Pleiearbeid har ofte turnus.","Mellom 30 og 50."]
+];
+var L=["A","B","C","D"],i=0,score=0,res=[],ord=[0,1,2,3];
+function $(id){return document.getElementById(id)}
+function show(id){["start","quiz","end"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function bar(){var h="";for(var k=0;k<Q.length;k++){var c=k<res.length?(res[k]?"done":"bad"):(k===i?"cur":"");h+='<i class="'+c+'"></i>'}$("bar").innerHTML=h}
+function render(){
+ var q=Q[i];$("cnt").textContent="Spørsmål "+(i+1)+" av "+Q.length;$("sc").textContent=score+" riktige";
+ $("q").textContent=q[0];$("hint").hidden=true;$("fb").hidden=true;$("next").hidden=true;
+ $("hbtn").hidden=false;$("hbtn").textContent="Vis hint";
+ var o=$("opts");o.innerHTML="";
+ ord=[0,1,2,3];for(var m=3;m>0;m--){var r=Math.floor(Math.random()*(m+1)),t=ord[m];ord[m]=ord[r];ord[r]=t}
+ ord.forEach(function(oi,k){var b=document.createElement("button");b.className="opt";b.innerHTML="<b>"+L[k]+"</b><span></span>";b.lastChild.textContent=q[1][oi];b.onclick=function(){pick(k)};o.appendChild(b)});
+ bar();
+}
+function pick(k){
+ var q=Q[i],ok=ord[k]===q[2],bs=$("opts").children;
+ for(var j=0;j<bs.length;j++){bs[j].disabled=true;if(ord[j]===q[2])bs[j].className="opt ok";else if(j===k)bs[j].className="opt bad";else bs[j].className="opt dim"}
+ if(ok)score++;res.push(ok);
+ $("sc").textContent=score+" riktige";
+ var f=$("fb");f.className="fb"+(ok?"":" bad");f.hidden=false;
+ f.innerHTML="<strong>"+(ok?"Riktig!":"Ikke helt.")+"</strong><span></span>";f.lastChild.textContent=q[3];
+ $("hint").hidden=true;$("hbtn").hidden=true;
+ $("next").hidden=false;$("next").textContent=i===Q.length-1?"Se resultat":"Neste spørsmål";$("next").focus();
+ bar();
+}
+function finish(){
+ $("fs").textContent=score;
+ $("msg").textContent=score>=17?"Veldig bra! Du kan mye om norsk arbeidsliv.":score>=12?"Bra jobbet! Se på spørsmålene du bommet på under.":"God start! Prøv igjen etter at du har lest svarene under.";
+ var r=$("rev");r.innerHTML="";
+ Q.forEach(function(q,k){if(!res[k]){var d=document.createElement("div");d.innerHTML="<strong></strong><em></em><span></span>";d.children[0].textContent=q[0];d.children[1].textContent=q[1][q[2]];d.children[2].textContent=q[3];d.children[2].style.color="var(--mute)";r.appendChild(d)}});
+ show("end");
+}
+$("go").onclick=function(){i=0;score=0;res=[];show("quiz");render()};
+$("again").onclick=$("go").onclick;
+$("hbtn").onclick=function(){var h=$("hint");h.hidden=!h.hidden;h.textContent="Hint: "+Q[i][4];$("hbtn").textContent=h.hidden?"Vis hint":"Skjul hint"};
+$("next").onclick=function(){if(i===Q.length-1){finish()}else{i++;render();window.scrollTo(0,0)}};
+</script>
+</body>
+</html>
